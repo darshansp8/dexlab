@@ -1,59 +1,48 @@
-# Dexlab
+# DexLab
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.5.
+A fast, accessible Pokémon explorer built with Angular and the [PokéAPI](https://pokeapi.co/).
 
-## Development server
+> **Status:** in active development. Progress is tracked in [GitHub Issues](https://github.com/darshansp8/dexlab/issues).
 
-To start a local development server, run:
+## Planned features
 
-```bash
-ng serve
-```
+- Browse Pokémon in a responsive, paginated grid
+- Search by name and filter by type
+- View stats, types and abilities
+- Save favourites in the browser
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech stack
 
-## Code scaffolding
+- Angular 20 (standalone components, signals, zoneless)
+- TypeScript in strict mode
+- SCSS
+- Karma and Jasmine for unit tests
+- ESLint and Prettier
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Getting started
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+You need Node.js 22.15.0 (see `.nvmrc`) and Google Chrome, which runs the unit tests.
 
 ```bash
-ng build
+git clone https://github.com/darshansp8/dexlab.git
+cd dexlab
+npm ci
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open http://localhost:4200.
 
-## Running unit tests
+## Scripts
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+| Command                | What it does                             |
+| ---------------------- | ---------------------------------------- |
+| `npm start`            | Runs the app locally                     |
+| `npm run build`        | Creates a production build               |
+| `npm test`             | Runs the unit tests in headless Chrome   |
+| `npm run lint`         | Checks the code with ESLint              |
+| `npm run format`       | Formats all files with Prettier          |
+| `npm run format:check` | Checks formatting without changing files |
 
-```bash
-ng test
-```
+## Disclaimer
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+DexLab is an unofficial, non-commercial fan project. It is not affiliated with, endorsed by or sponsored by Nintendo, Game Freak, Creatures or The Pokémon Company. Pokémon and Pokémon character names are trademarks of their respective owners.
