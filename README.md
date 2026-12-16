@@ -1,6 +1,10 @@
 # DexLab
 
+[![CI](https://github.com/darshansp8/dexlab/actions/workflows/ci.yml/badge.svg)](https://github.com/darshansp8/dexlab/actions/workflows/ci.yml)
+
 A fast, accessible Pokémon explorer built with Angular and the [PokéAPI](https://pokeapi.co/).
+
+**[Live demo](https://dexlab-opal.vercel.app)**
 
 > **Status:** in active development. Progress is tracked in [GitHub Issues](https://github.com/darshansp8/dexlab/issues).
 
@@ -18,6 +22,7 @@ A fast, accessible Pokémon explorer built with Angular and the [PokéAPI](https
 - SCSS
 - Karma and Jasmine for unit tests
 - ESLint and Prettier
+- GitHub Actions for CI, Vercel for deployment
 
 ## Getting started
 
