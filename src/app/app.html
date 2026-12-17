@@ -1,4 +1,10 @@
+<a
+  class="visually-hidden-focusable"
+  href="#main"
+  (click)="$event.preventDefault(); mainContent.focus()"
+  >Skip to content</a
+>
 <app-header></app-header>
-<main id="main" tabindex="-1" class="container py-4">
+<main id="main" tabindex="-1" class="container py-4" #mainContent>
   <router-outlet />
 </main>
