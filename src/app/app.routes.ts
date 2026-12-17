@@ -10,7 +10,7 @@ export const routes: Routes = [
     path: 'pokemon/:name',
     loadComponent: () =>
       import('./features/pokemon-detail/pokemon-detail').then((m) => m.PokemonDetail),
-    title: 'Pokemon Detail',
+    title: 'Pokémon Detail',
   },
   {
     path: 'favorites',
