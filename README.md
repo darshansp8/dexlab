@@ -19,7 +19,7 @@ A fast, accessible Pokémon explorer built with Angular and the [PokéAPI](https
 
 - Angular 20 (standalone components, signals, zoneless)
 - TypeScript in strict mode
-- SCSS
+- SCSS with Bootstrap 5
 - Karma and Jasmine for unit tests
 - ESLint and Prettier
 - GitHub Actions for CI, Vercel for deployment
@@ -47,6 +47,10 @@ Then open http://localhost:4200.
 | `npm run lint`         | Checks the code with ESLint              |
 | `npm run format`       | Formats all files with Prettier          |
 | `npm run format:check` | Checks formatting without changing files |
+
+## Design credit
+
+The design is inspired by [Pokedex App, a case study by Simone Cavallini](https://www.behance.net/gallery/158115601/Pokedex-App-Case-Study).
 
 ## Disclaimer
 
