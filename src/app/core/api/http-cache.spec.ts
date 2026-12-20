@@ -28,9 +28,8 @@ describe('HttpCache', () => {
   });
 
   it('should return undefined after one hour', () => {
-    // TODO: save, move the clock forward, then check
     cache.set(url, response);
-    jasmine.clock().tick(60 * 60 * 1000 + 1); // Move clock forward by one hour and one millisecond
+    jasmine.clock().tick(60 * 60 * 1000 + 1);
 
     expect(cache.get(url)).toBeUndefined();
   });
