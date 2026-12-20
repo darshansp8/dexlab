@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
@@ -66,5 +66,20 @@ describe('PokemonApi', () => {
 
     // 3. Only Pikachu should be left
     expect(result?.map((pokemon) => pokemon.name)).toEqual(['pikachu']);
+  });
+
+  it('should retry twice and then return the error', () => {
+    let error: HttpErrorResponse | undefined;
+
+    api.getPokemonList().subscribe({
+      error: (err: HttpErrorResponse) => (error = err),
+    });
+
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      httpTesting
+        .expectOne(listUrl)
+        .flush('Server error', { status: 500, statusText: 'Server Error' });
+    }
+    expect(error?.status).toBe(500);
   });
 });
