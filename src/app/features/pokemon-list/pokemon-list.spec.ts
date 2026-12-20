@@ -1,24 +1,30 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PokemonList } from './pokemon-list';
-import { provideZonelessChangeDetection } from '@angular/core';
 
 describe('PokemonList', () => {
-  let component: PokemonList;
   let fixture: ComponentFixture<PokemonList>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PokemonList],
-      providers: [provideZonelessChangeDetection()],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PokemonList);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should show the page heading', () => {
+    const page: HTMLElement = fixture.nativeElement;
+
+    expect(page.querySelector('h1')?.textContent).toContain('Pokémon List');
   });
 });
